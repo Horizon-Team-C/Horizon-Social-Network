@@ -4,11 +4,14 @@ FROM node:24-bookworm
 # Application directory
 WORKDIR /app
 
+# Enable the pnpm version pinned in package.json
+RUN corepack enable
+
 # Copy dependency files
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml ./
 
 # Install project dependencies
-RUN npm ci
+RUN pnpm install --frozen-lockfile
 
 # Copy frontend source code
 COPY . .
@@ -17,4 +20,4 @@ COPY . .
 EXPOSE 5173
 
 # Start Vite development server
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+CMD ["pnpm", "exec", "vite", "--host", "0.0.0.0"]
