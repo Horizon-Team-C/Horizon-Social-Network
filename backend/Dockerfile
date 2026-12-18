@@ -1,16 +1,14 @@
 
-FROM node:24-bookworm
+FROM python:3.12-slim
 
 WORKDIR /app
 
-RUN corepack enable
+COPY requirements.txt .
 
-COPY package.json pnpm-lock.yaml ./
-
-RUN pnpm install --frozen-lockfile
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
 EXPOSE 3000
 
-CMD ["pnpm", "start"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "3000"]
