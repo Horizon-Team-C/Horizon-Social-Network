@@ -1,0 +1,45 @@
+/* Motion for the signed-in app. Transform/opacity only. Tokens: src/theme/theme.css */
+
+@keyframes app-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes app-heart {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+
+.app-rise {
+  animation: app-rise 420ms var(--hz-ease-out) backwards;
+  animation-delay: var(--app-delay, 0ms);
+}
+.app-heart-pop { animation: app-heart 380ms var(--hz-ease-bounce); }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-rise,
+  .app-heart-pop {
+    animation: none !important;
+  }
+}
+/* Press feedback without a hover lift (a lift makes small buttons flicker under the cursor) */
+.app-press {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform var(--hz-dur-fast) var(--hz-ease-bounce);
+}
+.app-press:active { transform: scale(0.95); }
+
+/* Message toast */
+@keyframes app-toast-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: none; }
+}
+.app-toast { animation: app-toast-in 320ms var(--hz-ease-bounce) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast { animation: none !important; }
+  .app-press:active { transform: none; }
+}

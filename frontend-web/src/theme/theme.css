@@ -1,0 +1,71 @@
+/* =====================================================================
+   Horizon theme tokens: single source of truth for colour, type, easing
+   and timing. Change a value here and the auth screens follow.
+   Contrast ratios are noted next to each text pairing.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap');
+
+:root {
+  /* Palette: blue, orange, yellow, white + soft neutrals */
+  --hz-white: #ffffff;
+  --hz-navy: #0f1f5c;          /* text/outlines. 15.3:1 on white */
+  --hz-blue-900: #0b1747;
+  --hz-blue-800: #1e3a8a;      /* white on it 10.4:1 */
+  --hz-blue-700: #1d4ed8;      /* white on it 6.7:1 */
+  --hz-blue-600: #2563eb;
+  --hz-blue-400: #60a5fa;
+  --hz-orange: #f97316;        /* navy on it 5.4:1. Never orange text on white */
+  --hz-orange-text: #c2410c;   /* orange text on white 5.2:1 */
+  --hz-yellow: #fdb813;        /* navy on it 8.8:1 */
+  --hz-text: #334155;          /* body copy on white 10.3:1 */
+
+  /* Soft surfaces */
+  --hz-bg: #f4f8ff;            /* page background */
+  --hz-sky: #eaf1ff;           /* soft blue surface */
+  --hz-peach: #fff7ed;         /* soft orange surface */
+  --hz-line: #dbe5f7;          /* hairline borders */
+
+  /* Typography: rounded display face for headings only, system stack for the rest */
+  --hz-font-display: 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hz-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Motion */
+  --hz-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hz-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);   /* slight overshoot = the "cartoon" feel */
+  --hz-dur-fast: 180ms;
+  --hz-dur-base: 420ms;
+  --hz-dur-slow: 700ms;
+}
+
+.hz-heading { font-family: var(--hz-font-display); font-weight: 800; }
+
+/* Soft dotted "notebook paper" texture for the page background */
+.hz-dots {
+  background-image: radial-gradient(rgba(29, 78, 216, 0.14) 1.2px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 15%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 15%, transparent 80%);
+}
+
+/* ---- SVG art helpers (thin ink outline keeps it professional) ---- */
+.hz-line {
+  fill: none;
+  stroke: var(--hz-navy);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.hz-thin { stroke-width: 3.5; }
+.hz-doodle-line {
+  fill: none;
+  stroke: var(--hz-navy);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.hz-f-orange { fill: var(--hz-orange); }
+.hz-f-yellow { fill: var(--hz-yellow); }
+.hz-f-blue   { fill: var(--hz-blue-700); }
+.hz-f-white  { fill: #fff; }
+.hz-f-ink    { fill: var(--hz-navy); stroke: none; }
+.hz-hl { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; opacity: 0.8; }
