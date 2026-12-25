@@ -1,0 +1,151 @@
+/* Motion for UI primitives (Button, Input, StarBorder). Transform/opacity only. */
+
+@keyframes ui-error-in {
+  0%   { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  60%  { opacity: 1; transform: translateY(1px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ui-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes ui-twinkle {
+  0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.35; }
+  50%      { transform: scale(1.1) rotate(25deg); opacity: 1; }
+}
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.ui-error-in { animation: ui-error-in 280ms var(--hz-ease-out) backwards; }
+.ui-shake    { animation: ui-shake 300ms ease-in-out; }
+
+/* Hover lift + bouncy press-in (only while enabled) */
+.ui-press {
+  transition:
+    transform var(--hz-dur-fast) var(--hz-ease-bounce),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.ui-press:enabled:hover  { transform: translateY(-2px); }
+.ui-press:enabled:active { transform: translateY(0) scale(0.97); }
+
+/* Light sweep across the button on hover */
+.ui-shine { position: relative; overflow: hidden; }
+.ui-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 650ms var(--hz-ease-out);
+}
+.ui-shine:enabled:hover::after { transform: translateX(120%); }
+
+/* Show/hide password eye: playful wobble on hover */
+.ui-eye {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-bounce), color 180ms ease;
+}
+.ui-eye:hover  { transform: scale(1.15) rotate(-8deg); }
+.ui-eye:active { transform: scale(0.92); }
+
+/* Star Border button: orange + yellow frame around a solid brand-blue face */
+@keyframes star-bottom {
+  from { transform: translateX(0);     opacity: 1; }
+  to   { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes star-top {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(100%); opacity: 0; }
+}
+
+.star-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: linear-gradient(90deg, #f97316, #fdb813, #f97316);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+  transition: box-shadow 180ms ease;
+  cursor: pointer;
+}
+.star-btn:enabled:hover { box-shadow: 0 8px 22px rgba(249, 115, 22, 0.45); }
+.star-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.star-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
+.star-glow {
+  position: absolute;
+  z-index: 0;
+  width: 300%;
+  height: 50%;
+  border-radius: 50%;
+  opacity: 0.9;
+  pointer-events: none;
+  animation: 6s linear infinite alternate;
+}
+.star-glow-bottom {
+  bottom: -11px;
+  right: -250%;
+  background: radial-gradient(circle, #ffffff, transparent 10%);
+  animation-name: star-bottom;
+}
+.star-glow-top {
+  top: -10px;
+  left: -250%;
+  background: radial-gradient(circle, #ffffff, transparent 10%);
+  animation-name: star-top;
+}
+
+.star-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: calc(0.75rem - 2px);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8 55%, #1e40af);
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+}
+.star-btn:enabled:hover .star-inner {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af 55%, #1e3a8a);
+}
+
+/* Tiny sparkles on the face of the button (cartoon touch) */
+.star-spark {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: ui-twinkle 2.6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.star-spark-1 { top: 7px;    right: 16px; width: 11px; height: 11px; background: var(--hz-yellow); }
+.star-spark-2 { bottom: 7px; left: 18px;  width: 8px;  height: 8px;  background: #fff; --delay: -1s; }
+.star-spark-3 { top: 9px;    left: 34px;  width: 6px;  height: 6px;  background: var(--hz-yellow); --delay: -1.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-error-in { animation: ui-fade 200ms ease backwards; }
+  .ui-shake { animation: none; }
+
+  .ui-press { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; }
+  .ui-press:enabled:hover,
+  .ui-press:enabled:active { transform: none; }
+
+  .ui-eye { transition: color 120ms ease; }
+  .ui-eye:hover, .ui-eye:active { transform: none; }
+
+  .ui-shine::after { display: none; }
+  .star-glow, .star-spark { display: none; }
+}

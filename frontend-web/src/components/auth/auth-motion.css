@@ -1,0 +1,275 @@
+/* Motion for the auth layout and carousel. Tokens: src/theme/theme.css.
+   Transform/opacity only. */
+
+@keyframes auth-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes auth-enter-right { from { transform: translateX(28px); }  to { transform: translateX(0); } }
+@keyframes auth-enter-left  { from { transform: translateX(-28px); } to { transform: translateX(0); } }
+@keyframes auth-enter-up    { from { transform: translateY(16px); }  to { transform: translateY(0); } }
+
+@keyframes auth-step-forward {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes auth-step-back {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes auth-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+@keyframes auth-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes auth-ping {
+  0%   { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes auth-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* Cartoon additions */
+@keyframes hz-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateY(-4px) rotate(1.5deg); }
+}
+@keyframes hz-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.22) rotate(16deg); }
+}
+@keyframes hz-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+  50%      { transform: translate(6px, -10px) rotate(5deg); }
+}
+@keyframes hz-spin { to { transform: rotate(360deg); } }
+@keyframes hz-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+@keyframes hz-jump {
+  0%   { transform: translateY(0) scale(1, 1); }
+  20%  { transform: translateY(0) scale(1.08, 0.92); }
+  45%  { transform: translateY(-12px) scale(0.96, 1.06); }
+  70%  { transform: translateY(0) scale(1.05, 0.95); }
+  100% { transform: none; }
+}
+@keyframes hz-shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-4deg); }
+  40% { transform: translateX(4px) rotate(4deg); }
+  60% { transform: translateX(-3px) rotate(-2deg); }
+  80% { transform: translateX(2px); }
+}
+@keyframes hz-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg) scale(1.05); }
+  60% { transform: rotate(7deg) scale(1.05); }
+}
+
+.auth-fade-up      { animation: auth-fade-up 480ms var(--hz-ease-out) backwards; animation-delay: var(--auth-delay, 0ms); }
+.auth-enter-right  { animation: auth-enter-right 520ms var(--hz-ease-bounce) backwards; }
+.auth-enter-left   { animation: auth-enter-left 520ms var(--hz-ease-bounce) backwards; }
+.auth-enter-up     { animation: auth-enter-up 520ms var(--hz-ease-bounce) backwards; }
+.auth-step-forward { animation: auth-step-forward 400ms var(--hz-ease-bounce) backwards; }
+.auth-step-back    { animation: auth-step-back 400ms var(--hz-ease-bounce) backwards; }
+.auth-pop          { animation: auth-pop 420ms var(--hz-ease-out) backwards; animation-delay: var(--auth-delay, 0ms); }
+.auth-ping         { animation: auth-ping 1.8s ease-out infinite; }
+.auth-float        { animation: auth-float 9s ease-in-out infinite; }
+
+/* Carousel: slow zoom on the active image + staggered caption reveal */
+.auth-slide[data-active='true'] .auth-kenburns { animation: auth-kenburns 9s ease-out forwards; }
+.auth-slide[data-active='true'] .auth-slide-text {
+  animation: auth-fade-up 700ms var(--hz-ease-out) backwards;
+  animation-delay: calc(200ms + var(--i, 0) * 100ms);
+}
+
+/* Carousel controls: bouncy hover + press */
+.hz-bounce {
+  transition:
+    transform var(--hz-dur-fast) var(--hz-ease-bounce),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.hz-bounce:hover  { transform: translateY(-2px) rotate(-6deg) scale(1.08); }
+.hz-bounce:active { transform: scale(0.93); }
+
+/* Light rays: soft sky-blue and warm yellow beams that slowly sway (transform only).
+   The page background is now light, so the beams are gentle tints, not white. */
+@keyframes rays-sway-a { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes rays-sway-b { from { transform: rotate(12deg); }  to { transform: rotate(-12deg); } }
+
+.rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, #000 10%, transparent 75%);
+}
+.rays-layer {
+  position: absolute;
+  top: -90vmax;
+  left: 50%;
+  width: 180vmax;
+  height: 180vmax;
+  margin-left: -90vmax;
+  will-change: transform;
+}
+.rays-a {
+  background: conic-gradient(
+    from 90deg at 50% 50%,
+    transparent 0deg, rgba(96, 165, 250, 0.2) 5deg, transparent 12deg,
+    transparent 22deg, rgba(253, 184, 19, 0.18) 27deg, transparent 34deg,
+    transparent 46deg, rgba(147, 197, 253, 0.2) 52deg, transparent 60deg,
+    transparent 360deg
+  );
+  animation: rays-sway-a 16s ease-in-out infinite alternate;
+}
+.rays-b {
+  background: conic-gradient(
+    from 100deg at 50% 50%,
+    transparent 0deg, rgba(251, 146, 60, 0.12) 6deg, transparent 14deg,
+    transparent 30deg, rgba(96, 165, 250, 0.18) 35deg, transparent 42deg,
+    transparent 58deg, rgba(253, 224, 71, 0.2) 63deg, transparent 70deg,
+    transparent 360deg
+  );
+  animation: rays-sway-b 22s ease-in-out infinite alternate;
+}
+
+/* ---------------- Doodles (decor only, idle loops) ---------------- */
+.hz-doodle { position: absolute; pointer-events: none; will-change: transform; }
+.hz-twinkle { animation: hz-twinkle 3s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.hz-drift   { animation: hz-drift 8s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+.hz-tilt {
+  transform: rotate(-2deg);
+  transition: transform 240ms var(--hz-ease-bounce);
+}
+.hz-tilt:hover { transform: rotate(2deg) scale(1.06); }
+
+/* ---------------- Mascot "Sunny" ----------------
+   Moods: idle | watch | hide | peek | oops | cheer (set via data-mood) */
+.hz-mascot {
+  position: relative;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  animation: hz-bob 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+.hz-mascot-inner { position: absolute; inset: 0; }
+.hz-mascot-inner svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hz-mascot-rays { animation: hz-spin 40s linear infinite; will-change: transform; }
+
+.hz-eye-ball { transform-box: fill-box; transform-origin: center; animation: hz-blink 5s infinite; }
+.hz-pupil { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 300ms var(--hz-ease-bounce); }
+.hz-brows { opacity: 0; transition: opacity 200ms ease; }
+.hz-hand {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform 420ms var(--hz-ease-bounce), opacity 200ms ease;
+}
+.hz-mascot-inner[data-mood='hide'] .hz-hand,
+.hz-mascot-inner[data-mood='peek'] .hz-hand-l { transform: none; opacity: 1; }
+.hz-mascot-inner[data-mood='peek'] .hz-hand-r { transform: translate(18px, 32px) rotate(24deg); opacity: 1; }
+.hz-mascot-inner[data-mood='oops'] .hz-brows { opacity: 1; }
+.hz-mascot-inner[data-mood='cheer'] { animation: hz-jump 650ms var(--hz-ease-out); }
+.hz-mascot-inner[data-mood='oops']  { animation: hz-shake-x 450ms ease-in-out; }
+.hz-mascot:hover .hz-mascot-inner[data-mood='idle'] { animation: hz-wiggle 550ms ease-in-out; }
+
+/* ---------------- View Transitions: Sign in <-> Sign up <-> Pending ----------------
+   The card morphs (size + position) while its content slides and fades.
+   Direction comes from <html data-auth-dir="forward|back"> (see App.jsx).
+   Don't add outer box-shadows to auth-card / auth-visual: the group clips (overflow: hidden). */
+@keyframes vt-out-forward { to   { opacity: 0; transform: translateX(-36px) scale(0.98); } }
+@keyframes vt-in-forward  { from { opacity: 0; transform: translateX(36px)  scale(0.98); } }
+@keyframes vt-out-back    { to   { opacity: 0; transform: translateX(36px)  scale(0.98); } }
+@keyframes vt-in-back     { from { opacity: 0; transform: translateX(-36px) scale(0.98); } }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--hz-ease-out);
+}
+
+::view-transition-group(auth-card) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--hz-ease-bounce);
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+::view-transition-old(auth-card),
+::view-transition-new(auth-card) {
+  height: 100%;
+  width: 100%;
+  object-fit: none;
+  object-position: center top;
+  mix-blend-mode: normal;
+}
+::view-transition-old(auth-card) { animation: vt-out-forward 300ms var(--hz-ease-out) both; }
+::view-transition-new(auth-card) { animation: vt-in-forward 500ms var(--hz-ease-bounce) 140ms both; }
+
+html[data-auth-dir='back']::view-transition-old(auth-card) { animation-name: vt-out-back; }
+html[data-auth-dir='back']::view-transition-new(auth-card) { animation-name: vt-in-back; }
+
+/* The carousel panel stays in place and just cross-fades if the slide differs */
+::view-transition-group(auth-visual) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--hz-ease-out);
+}
+::view-transition-old(auth-visual),
+::view-transition-new(auth-visual) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+/* ---------------- Reduced motion: calm fallback ----------------
+   Entrances shrink to a fade, idle loops stop, hover wiggles are removed.
+   Sunny still shows state: his hands fade in over his eyes, no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .auth-fade-up,
+  .auth-enter-right,
+  .auth-enter-left,
+  .auth-enter-up,
+  .auth-step-forward,
+  .auth-step-back,
+  .auth-pop,
+  .auth-ping,
+  .auth-float,
+  .hz-twinkle,
+  .hz-drift,
+  .hz-mascot,
+  .hz-mascot-rays,
+  .hz-mascot-inner,
+  .hz-eye-ball,
+  .rays-layer,
+  .auth-slide[data-active='true'] .auth-kenburns,
+  .auth-slide[data-active='true'] .auth-slide-text {
+    animation: none !important;
+  }
+
+  .hz-pupil { transition: none; }
+  .hz-hand { transform: none; transition: opacity 150ms ease; }
+  .hz-mascot-inner[data-mood='peek'] .hz-hand-r { transform: none; opacity: 0; }
+  .hz-tilt, .hz-tilt:hover { transform: none; transition: none; }
+  .hz-bounce { transition: background-color 120ms ease, color 120ms ease; }
+  .hz-bounce:hover, .hz-bounce:active { transform: none; }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
